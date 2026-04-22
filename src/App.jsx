@@ -1,11 +1,5 @@
-import SpeedMessage from "./components/SpeedMessage";
+import TodoList from "./components/TodoList";
 
-const App = () => (
-  <>
-    <SpeedMessage speed={35} />
-    <SpeedMessage speed={55} />
-    <SpeedMessage speed={85} />
-  </>
-);
+const App = () => <TodoList />;
 
 export default App;
