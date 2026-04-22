@@ -1,0 +1,16 @@
+.container {
+  color: #ff9900;
+  font-family: verdana, sans-serif;
+  text-align: center;
+  margin: 20px;
+}
+
+.header {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.paragraph {
+  color: #146eb4;
+  font-size: 1.2rem;
+}
