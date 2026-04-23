@@ -1,32 +1,44 @@
-// Pure Component
-const Greeting = ({ name }) => {
-  return <h1>Hello, {name}!</h1>;
-};
+const ShoppingList = ({ items }) => {
+  const listStyle = {
+    listStyleType: "none",
+    padding: 0,
+  };
 
-//Impure Component
-let count = 0;
-const ImpureGreeting = ({ name }) => {
-  console.log("rendering ImpureGreeting");
-  count++;
-  console.log("counter value:", count);
+  const itemStyle = {
+    padding: "10px",
+    margin: "5px 0",
+    border: "1px solid #ccc",
+    borderRadius: "5px",
+    backgroundColor: "#f9f9f9",
+    fontFamily: "Arial, sans-serif",
+    fontSize: "16px",
+  };
+
+  const extendedItems = [...items, { id: "add-item", label: "Add Item" }];
 
   return (
-    <h1>
-      Hello, {name}! Count: {count}
-    </h1>
+    <ul style={listStyle}>
+      {extendedItems.map((item) => (
+        <li key={item.id} style={itemStyle}>
+          {item.label}
+        </li>
+      ))}
+    </ul>
   );
 };
 
-const App = () => (
-  <>
-    <Greeting name="John" />
-    <Greeting name="John" />
-    <Greeting name="John" />
+const App = () => {
+  const items = [
+    { id: 1, label: "Milk" },
+    { id: 2, label: "Bread" },
+    { id: 3, label: "Eggs" },
+  ];
 
-    <ImpureGreeting name="Doe" />
-    <ImpureGreeting name="Doe" />
-    <ImpureGreeting name="Doe" />
-  </>
-);
+  return (
+    <>
+      <ShoppingList items={items} />
+    </>
+  );
+};
 
 export default App;
