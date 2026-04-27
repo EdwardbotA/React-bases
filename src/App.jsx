@@ -1,22 +1,23 @@
-import Button from "./Button";
-
 const App = () => {
-  const handleClick = () => console.log("Button clicked!");
-
-  const changeToGreen = () => {
-    document.body.style.backgroundColor = "lightgreen";
-  };
-
-  const changeToBlue = () => {
-    document.body.style.backgroundColor = "lightblue";
+  const handleParentClick = () => console.log("Parent clicked!");
+  const handleChildClick = (e) => {
+    e.stopPropagation();
+    console.log("Child clicked!");
   };
 
   return (
-    <>
-      <Button onClick={handleClick}>Log Message</Button>
-      <Button onClick={changeToGreen}>Change to Green</Button>
-      <Button onClick={changeToBlue}>Change to Blue</Button>
-    </>
+    <div
+      onClick={handleParentClick}
+      style={{ padding: "30px", background: "lightgreen", textAlign: "center" }}
+    >
+      Parent
+      <div
+        onClick={handleChildClick}
+        style={{ marginTop: "20px", padding: "20px", background: "lightblue" }}
+      >
+        Child
+      </div>
+    </div>
   );
 };
 
