@@ -1,42 +1,16 @@
-const ShoppingList = ({ items }) => {
-  const listStyle = {
-    listStyleType: "none",
-    padding: 0,
-  };
-
-  const itemStyle = {
-    padding: "10px",
-    margin: "5px 0",
-    border: "1px solid #ccc",
-    borderRadius: "5px",
-    backgroundColor: "#f9f9f9",
-    fontFamily: "Arial, sans-serif",
-    fontSize: "16px",
-  };
-
-  const extendedItems = [...items, { id: "add-item", label: "Add Item" }];
-
-  return (
-    <ul style={listStyle}>
-      {extendedItems.map((item) => (
-        <li key={item.id} style={itemStyle}>
-          {item.label}
-        </li>
-      ))}
-    </ul>
-  );
-};
-
 const App = () => {
-  const items = [
-    { id: 1, label: "Milk" },
-    { id: 2, label: "Bread" },
-    { id: 3, label: "Eggs" },
-  ];
+  const handleClick = () => console.log("Button clicked!");
+
+  let count = 0;
+  const handleIncrement = () => {
+    count++;
+    console.log(count);
+  };
 
   return (
     <>
-      <ShoppingList items={items} />
+      <button onClick={handleClick}>Click me</button>
+      <button onClick={handleIncrement}>Increment</button>
     </>
   );
 };
