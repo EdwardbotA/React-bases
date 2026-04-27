@@ -1,16 +1,21 @@
+import Button from "./Button";
+
 const App = () => {
   const handleClick = () => console.log("Button clicked!");
 
-  let count = 0;
-  const handleIncrement = () => {
-    count++;
-    console.log(count);
+  const changeToGreen = () => {
+    document.body.style.backgroundColor = "lightgreen";
+  };
+
+  const changeToBlue = () => {
+    document.body.style.backgroundColor = "lightblue";
   };
 
   return (
     <>
-      <button onClick={handleClick}>Click me</button>
-      <button onClick={handleIncrement}>Increment</button>
+      <Button onClick={handleClick}>Log Message</Button>
+      <Button onClick={changeToGreen}>Change to Green</Button>
+      <Button onClick={changeToBlue}>Change to Blue</Button>
     </>
   );
 };
